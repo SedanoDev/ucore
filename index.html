@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UCØRE // DJ & Producer — Underground Electronic Hub</title>
+  <meta name="description" content="UCØRE (aka Luishold) - DJ & Producer desde Madrid Sur. Millennium Hardcore, Schranz, Early & Hardgroove. Sesiones, galería, links oficiales y booking." />
+  <meta name="theme-color" content="#050508" />
+
+  <!-- Google Fonts: Orbitron (Títulos), Space Grotesk (Cuerpo), JetBrains Mono (Datos técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050508',
+            surface: '#0c0c12',
+            chrome: '#d4d4d8',
+            blood: '#ff1e38',
+            crimson: '#990014',
+          },
+          animation: {
+            'spin-slow': 'spin 12s linear infinite',
+            'spin-reverse-slow': 'spinReverse 16s linear infinite',
+            'marquee': 'marquee 22s linear infinite',
+            'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos Avanzados Y2K Chrome / Dark Industrial / CRT & Glassmorphism -->
+  <style>
+    :root {
+      --bg-obsidian: #050508;
+      --accent-blood: #ff1e38;
+      --accent-crimson: #990014;
+      --chrome-light: #f4f4f5;
+      --chrome-mid: #a1a1aa;
+      --chrome-dark: #3f3f46;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #020204;
+      color: #e4e4e7;
+      font-family: 'Space Grotesk', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Ocultar barras de scroll pero mantener funcionalidad */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Marco de dispositivo móvil en pantallas de escritorio */
+    @media (min-width: 500px) {
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: radial-gradient(circle at 50% 20%, #16070b 0%, #030305 65%, #000000 100%);
+        padding: 1.25rem;
+      }
+
+      #mobile-shell {
+        width: 100%;
+        max-width: 440px;
+        height: 880px;
+        max-height: 92vh;
+        border-radius: 38px;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          0 0 0 6px #09090d,
+          0 0 0 7px rgba(255, 30, 56, 0.22),
+          0 30px 90px rgba(0, 0, 0, 0.95),
+          0 0 60px rgba(255, 30, 56, 0.12);
+        overflow: hidden;
+        position: relative;
+      }
+    }
+
+    @media (max-width: 499px) {
+      #mobile-shell {
+        width: 100vw;
+        min-height: 100dvh;
+        position: relative;
+      }
+    }
+
+    /* Superposición CRT Scanlines & Ruido Cinematográfico */
+    .crt-overlay {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.28) 50%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Efecto Texto Cromado Y2K */
+    .chrome-text {
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d4d4d8 32%,
+        #52525b 52%,
+        #e4e4e7 74%,
+        #71717a 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(255, 30, 56, 0.28));
+    }
+
+    /* Efecto Glitch sutil en título UCØRE */
+    .glitch-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch-wrapper::before,
+    .glitch-wrapper::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .glitch-wrapper::before {
+      color: #ff1e38;
+      z-index: -1;
+      animation: glitch-anim-1 4s infinite linear alternate-reverse;
+    }
+    .glitch-wrapper::after {
+      color: #38bdf8;
+      z-index: -2;
+      animation: glitch-anim-2 3.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 92%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+      94% { transform: translate(-2px, 1px); clip-path: inset(15% 0 60% 0); }
+      96% { transform: translate(2px, -1px); clip-path: inset(55% 0 15% 0); }
+      98% { transform: translate(-1px, 0); clip-path: inset(30% 0 40% 0); }
+    }
+    @keyframes glitch-anim-2 {
+      0%, 90%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+      93% { transform: translate(2px, -1px); clip-path: inset(60% 0 10% 0); }
+      95% { transform: translate(-2px, 1px); clip-path: inset(10% 0 65% 0); }
+      97% { transform: translate(1px, 1px); clip-path: inset(40% 0 30% 0); }
+    }
+
+    /* Tarjeta Glassmorphism Industrial con brillo magnético */
+    .industrial-card {
+      background: linear-gradient(145deg, rgba(18, 18, 26, 0.78) 0%, rgba(8, 8, 12, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .industrial-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 30, 56, 0.16),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .industrial-card:hover::before,
+    .industrial-card:active::before {
+      opacity: 1;
+    }
+
+    .industrial-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Disco de Vinilo / CD 3D giratorio en tarjetas de sesión */
+    .vinyl-disc {
+      background:
+        radial-gradient(circle at center, #050508 0%, #050508 16%, #ff1e38 17%, #990014 28%, #111116 29%, #1c1c24 45%, #09090d 46%, #1f1f28 65%, #0a0a0f 66%, #181820 100%);
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Animación de barras de ecualizador */
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar-active {
+      animation: eqPulse 0.36s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+
+    /* Acordeón suave */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor Principal (Pantalla completa en móvil / Dispositivo centrado en escritorio) -->
+  <div id="mobile-shell" class="bg-obsidian text-zinc-200 flex flex-col">
+
+    <!-- Canvas 3D Wireframe Retro-Industrial + Partículas Reactivas -->
+    <canvas id="bg-canvas" class="fixed sm:absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Capas Atmosféricas CRT y Ruido -->
+    <div class="crt-overlay fixed sm:absolute inset-0 z-10"></div>
+    <div class="film-grain fixed sm:absolute inset-0 z-10"></div>
+
+    <!-- Barra Superior de Estado Estilo Sistema Underground -->
+    <header class="sticky top-0 z-30 px-4 py-2.5 bg-obsidian/80 backdrop-blur-md border-b border-white/10 flex items-center justify-between text-[11px] font-mono tracking-wider text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-blood animate-ping"></span>
+        <span class="text-zinc-200 font-bold">SYS.UCØRE_OS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="live-bpm-badge" class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">165 BPM</span>
+        <span id="live-clock" class="text-blood font-semibold">00:00</span>
+      </div>
+    </header>
+
+    <!-- Área Desplazable Principal -->
+    <main id="scroll-container" class="relative z-20 flex-1 overflow-y-auto no-scrollbar pb-28">
+
+      <!-- =====================================================================
+           SECCIÓN 1: HERO PROFILE & AUDIO SYSTEM TEST
+      ====================================================================== -->
+      <section id="sec-inicio" class="px-4 pt-6 pb-4">
+        <!-- Badge Ubicación Pulsante -->
+        <div class="flex justify-center mb-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blood/10 border border-blood/40 shadow-[0_0_20px_rgba(255,30,56,0.25)]">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blood opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-blood"></span>
+            </span>
+            <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-red-200 uppercase">
+              MADRID SUR // UNDERGROUND
+            </span>
+          </div>
+        </div>
+
+        <!-- Avatar Circular con Anillo Giratorio Metálico/Rojo -->
+        <div class="relative w-32 h-32 mx-auto mb-5 flex items-center justify-center">
+          <!-- Anillo exterior cromado discontinuo -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-zinc-400/50 animate-spin-slow"></div>
+          <!-- Anillo interior rojo carmesí -->
+          <div class="absolute inset-1.5 rounded-full border-2 border-t-blood border-r-transparent border-b-blood/60 border-l-transparent animate-spin-reverse-slow"></div>
+          <!-- Resplandor trasero -->
+          <div id="avatar-glow" class="absolute inset-3 rounded-full bg-blood/25 blur-md transition-transform duration-150"></div>
+
+          <!-- FOTO DE PERFIL DEL DJ
+               INSTRUCCIÓN GITHUB PAGES: Sustituye el 'src' por './assets/avatar.jpg' cuando subas tu foto -->
+          <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-zinc-300/80 bg-zinc-900 shadow-inner">
+            <img
+              src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=400&q=80"
+              alt="UCØRE aka Luishold"
+              class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%230c0c12%22/><circle cx=%22100%22 cy=%22100%22 r=%2270%22 fill=%22none%22 stroke=%22%23ff1e38%22 stroke-width=%224%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2228%22>UCØRE</text></svg>';"
+            />
+          </div>
+
+          <!-- Etiqueta AKA -->
+          <span class="absolute -bottom-2 px-2.5 py-0.5 rounded bg-zinc-950 border border-zinc-700 font-mono text-[10px] tracking-widest text-zinc-300 shadow-lg">
+            AKA LUISHOLD
+          </span>
+        </div>
+
+        <!-- Nombre Artístico Gigante con Efecto Cromado + Glitch -->
+        <div class="text-center mb-3">
+          <h1 class="font-display text-5xl font-black tracking-tighter uppercase leading-none">
+            <span class="glitch-wrapper chrome-text" data-text="UCØRE">UCØRE</span>
+          </h1>
+          <p class="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.14em] text-zinc-400 uppercase px-2">
+            DJ &amp; PRODUCER // <span class="text-zinc-200 font-semibold">MILLENNIUM HARDCORE</span> • <span class="text-blood font-semibold">SCHRANZ</span> • EARLY • HARDGROOVE
+          </p>
+        </div>
+
+        <!-- Cinta (Marquee) Infinita Industrial -->
+        <div class="my-4 py-1.5 border-y border-white/10 bg-white/[0.02] overflow-hidden relative">
+          <div class="flex whitespace-nowrap animate-marquee font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
+            <span class="mx-3">★ RAW INDUSTRIAL KICKS</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">145 — 190 BPM</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">ONLY MILLENNIUM</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">90s DARK CGI AESTHETIC</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">MADRID UNDERGROUND MOVEMENT</span>
+            <span class="mx-3 text-blood">///</span>
+            <!-- Duplicado para bucle continuo perfecto -->
+            <span class="mx-3">★ RAW INDUSTRIAL KICKS</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">145 — 190 BPM</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">ONLY MILLENNIUM</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">90s DARK CGI AESTHETIC</span>
+            <span class="mx-3 text-blood">///</span>
+            <span class="mx-3">MADRID UNDERGROUND MOVEMENT</span>
+            <span class="mx-3 text-blood">///</span>
+          </div>
+        </div>
+
+        <!-- Sintetizador Interactivo Web Audio API: TEST AUDIO SYSTEM (165 BPM) -->
+        <div class="industrial-card rounded-2xl p-3.5 mt-3 border-blood/30">
+          <div class="flex items-center justify-between gap-3">
+            <button
+              id="audio-test-btn"
+              type="button"
+              class="flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-gradient-to-r from-crimson via-blood to-red-600 text-white font-display text-xs font-bold tracking-wider uppercase shadow-[0_0_25px_rgba(255,30,56,0.4)] hover:brightness-110 active:scale-[0.98] transition-all"
+            >
+              <i id="audio-btn-icon" data-lucide="volume-2" class="w-4 h-4 shrink-0"></i>
+              <span id="audio-btn-text">TEST AUDIO SYSTEM (165 BPM)</span>
+            </button>
+
+            <!-- Ecualizador Visual de Barras -->
+            <div id="eq-visualizer" class="flex items-end justify-center gap-1 h-10 w-16 px-2 py-1.5 rounded-xl bg-black/60 border border-white/10" aria-hidden="true">
+              <span class="eq-bar w-1.5 bg-blood rounded-t transition-all duration-100" style="height: 25%; animation-delay: 0.0s;"></span>
+              <span class="eq-bar w-1.5 bg-zinc-200 rounded-t transition-all duration-100" style="height: 45%; animation-delay: 0.12s;"></span>
+              <span class="eq-bar w-1.5 bg-blood rounded-t transition-all duration-100" style="height: 30%; animation-delay: 0.24s;"></span>
+              <span class="eq-bar w-1.5 bg-zinc-300 rounded-t transition-all duration-100" style="height: 60%; animation-delay: 0.08s;"></span>
+              <span class="eq-bar w-1.5 bg-blood rounded-t transition-all duration-100" style="height: 20%; animation-delay: 0.18s;"></span>
+            </div>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[10px] font-mono text-zinc-400 px-1">
+            <span id="audio-status-label">ENGINE: STANDBY // WEB AUDIO SYNTH</span>
+            <span class="text-zinc-500">DISTORTED GABBER/SCHRANZ KICK</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 2: ENLACES PRINCIPALES (LINKTREE INTERACTIVO DE ALTO IMPACTO)
+      ====================================================================== -->
+      <section id="sec-links" class="px-4 py-3">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-blood inline-block"></span>
+            CANALES &amp; REDES OFICIALES
+          </h2>
+          <span class="font-mono text-[10px] text-zinc-500">DIRECT_LINKS</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <!-- LINK 1: SOUNDCLOUD (Cambia href por tu perfil real) -->
+          <a
+            href="https://soundcloud.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="industrial-card group flex items-center justify-between p-3.5 rounded-2xl hover:border-blood/50"
+          >
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500/20 to-blood/20 border border-orange-500/30 flex items-center justify-center text-orange-400 group-hover:scale-105 transition-transform">
+                <i data-lucide="radio" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-display text-sm font-bold text-white tracking-wide flex items-center gap-1.5">
+                  SOUNDCLOUD
+                  <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-blood/20 text-blood border border-blood/30">SETS &amp; EDITS</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5">Sesiones completas, bootlegs y unreleased tracks</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+          </a>
+
+          <!-- LINK 2: B2B.STUDIO (Cambia href por tu enlace real) -->
+          <a
+            href="https://b2b.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="industrial-card group flex items-center justify-between p-3.5 rounded-2xl hover:border-blood/50"
+          >
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blood/25 to-zinc-800 border border-blood/40 flex items-center justify-center text-blood group-hover:scale-105 transition-transform">
+                <i data-lucide="disc-3" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-display text-sm font-bold text-white tracking-wide flex items-center gap-1.5">
+                  B2B.STUDIO
+                  <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-zinc-200">LIVE SESSIONS</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5">Streams en directo, sesiones en cabina y archivos</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+          </a>
+
+          <!-- GRID 3 COLUMNAS PARA REDES VISUALES (Instagram, TikTok, YouTube) -->
+          <div class="grid grid-cols-3 gap-2.5 pt-0.5">
+            <!-- INSTAGRAM -->
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="industrial-card group flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl text-center hover:border-blood/50"
+            >
+              <i data-lucide="instagram" class="w-5 h-5 text-zinc-300 group-hover:text-blood transition-colors mb-1.5"></i>
+              <span class="font-display text-[11px] font-bold text-white tracking-wider">INSTAGRAM</span>
+              <span class="font-mono text-[9px] text-zinc-500 mt-0.5">@ucore.dj</span>
+            </a>
+
+            <!-- TIKTOK -->
+            <a
+              href="https://tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="industrial-card group flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl text-center hover:border-blood/50"
+            >
+              <i data-lucide="music-2" class="w-5 h-5 text-zinc-300 group-hover:text-blood transition-colors mb-1.5"></i>
+              <span class="font-display text-[11px] font-bold text-white tracking-wider">TIKTOK</span>
+              <span class="font-mono text-[9px] text-zinc-500 mt-0.5">CLIPS &amp; CUTS</span>
+            </a>
+
+            <!-- YOUTUBE -->
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="industrial-card group flex flex-col items-center justify-center py-3.5 px-2 rounded-2xl text-center hover:border-blood/50"
+            >
+              <i data-lucide="youtube" class="w-5 h-5 text-zinc-300 group-hover:text-blood transition-colors mb-1.5"></i>
+              <span class="font-display text-[11px] font-bold text-white tracking-wider">YOUTUBE</span>
+              <span class="font-mono text-[9px] text-zinc-500 mt-0.5">FULL SETS 4K</span>
+            </a>
+          </div>
+
+          <!-- BOTÓN DE BOOKING / CONTACTO DIRECTO (Copia email al portapapeles) -->
+          <button
+            id="copy-booking-btn"
+            type="button"
+            data-email="booking@ucore-underground.com"
+            class="w-full industrial-card group flex items-center justify-between p-3.5 rounded-2xl border-blood/40 bg-gradient-to-r from-blood/15 via-surface to-surface hover:border-blood transition-all text-left"
+          >
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blood/20 border border-blood/50 flex items-center justify-center text-blood">
+                <i data-lucide="mail-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-display text-xs font-bold text-white tracking-wider uppercase">
+                  BOOKING / CONTRATACIÓN DIRECTA
+                </div>
+                <p class="font-mono text-[11px] text-red-300 mt-0.5">booking@ucore-underground.com</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1.5 rounded-lg bg-white/10 group-hover:bg-blood group-hover:text-white font-mono text-[10px] font-bold text-zinc-200 transition-colors flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              COPIAR
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 3: SESIONES DESTACADAS ('ONLY MILLENNIUM' & ARCHIVE)
+      ====================================================================== -->
+      <section id="sec-sesiones" class="px-4 py-5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="font-display text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-blood inline-block"></span>
+            ONLY MILLENNIUM &amp; ARCHIVE
+          </h2>
+          <span class="font-mono text-[10px] text-blood font-semibold">3 RELEASES</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- SESIÓN 1: Only Millennium Vol. IV -->
+          <article class="industrial-card rounded-2xl p-4">
+            <div class="flex items-center gap-3.5">
+              <!-- Portada estilo Vinilo/CD 3D -->
+              <div class="relative w-20 h-20 shrink-0 group">
+                <div class="vinyl-disc w-full h-full rounded-full animate-spin-slow flex items-center justify-center border border-white/15">
+                  <div class="w-6 h-6 rounded-full bg-obsidian border border-blood/60 flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-zinc-300"></div>
+                  </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-blood text-white font-mono text-[9px] font-bold shadow">
+                  172 BPM
+                </span>
+              </div>
+
+              <!-- Metadatos -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 font-mono text-[10px] text-zinc-400">
+                  <span class="text-blood font-bold">2026</span>
+                  <span>•</span>
+                  <span>64:18 MIN</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-white truncate mt-0.5">
+                  Only Millennium Vol. IV
+                </h3>
+                <p class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">
+                  MILLENNIUM HARDCORE // EARLY RAVE
+                </p>
+
+                <!-- Acciones -->
+                <div class="flex items-center gap-2 mt-2.5">
+                  <a
+                    href="https://soundcloud.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-obsidian font-display text-[10px] font-extrabold uppercase tracking-wider hover:bg-blood hover:text-white transition-colors"
+                  >
+                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                    ESCUCHAR
+                  </a>
+                  <button
+                    type="button"
+                    onclick="toggleTracklist('tl-1', this)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 font-mono text-[10px] hover:border-white/30 transition-colors"
+                  >
+                    <span>TRACKLIST</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 transition-transform duration-300"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tracklist Desplegable -->
+            <div id="tl-1" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="mt-3.5 pt-3 border-t border-white/10 font-mono text-[10px] text-zinc-400 space-y-1.5">
+                  <div class="text-zinc-300 font-bold mb-1">SELECCIÓN DESTACADA:</div>
+                  <div class="flex justify-between"><span>01. Promo - My Future (UCØRE Intro Edit)</span><span class="text-zinc-500">00:00</span></div>
+                  <div class="flex justify-between"><span>02. Nosferatu - Human Experiments</span><span class="text-zinc-500">06:42</span></div>
+                  <div class="flex justify-between"><span>03. Ophidian - Butterfly VIP</span><span class="text-zinc-500">14:15</span></div>
+                  <div class="flex justify-between"><span>04. Art of Fighters - Artwork</span><span class="text-zinc-500">22:50</span></div>
+                  <div class="flex justify-between text-blood"><span>05. UCØRE - Blood Moon Over Madrid (ID)</span><span class="text-zinc-500">31:10</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SESIÓN 2: Schranz & Hardgroove Bunker Session -->
+          <article class="industrial-card rounded-2xl p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="relative w-20 h-20 shrink-0">
+                <div class="vinyl-disc w-full h-full rounded-full animate-spin-slow flex items-center justify-center border border-white/15" style="animation-duration: 15s;">
+                  <div class="w-6 h-6 rounded-full bg-obsidian border border-zinc-400 flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-blood"></div>
+                  </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-zinc-200 text-obsidian font-mono text-[9px] font-bold shadow">
+                  156 BPM
+                </span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 font-mono text-[10px] text-zinc-400">
+                  <span class="text-zinc-200 font-bold">2026</span>
+                  <span>•</span>
+                  <span>58:40 MIN</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-white truncate mt-0.5">
+                  Schranz &amp; Hardgroove Bunker
+                </h3>
+                <p class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">
+                  INDUSTRIAL SCHRANZ // HYPNOTIC GROOVE
+                </p>
+
+                <div class="flex items-center gap-2 mt-2.5">
+                  <a
+                    href="https://soundcloud.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-obsidian font-display text-[10px] font-extrabold uppercase tracking-wider hover:bg-blood hover:text-white transition-colors"
+                  >
+                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                    ESCUCHAR
+                  </a>
+                  <button
+                    type="button"
+                    onclick="toggleTracklist('tl-2', this)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 font-mono text-[10px] hover:border-white/30 transition-colors"
+                  >
+                    <span>TRACKLIST</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 transition-transform duration-300"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tl-2" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="mt-3.5 pt-3 border-t border-white/10 font-mono text-[10px] text-zinc-400 space-y-1.5">
+                  <div class="text-zinc-300 font-bold mb-1">SELECCIÓN DESTACADA:</div>
+                  <div class="flex justify-between"><span>01. Svetec - Industrial Hammer</span><span class="text-zinc-500">00:00</span></div>
+                  <div class="flex justify-between"><span>02. Pet Duo - Concrete Jungle</span><span class="text-zinc-500">08:20</span></div>
+                  <div class="flex justify-between"><span>03. O.B.I. - Girls Love Techno (Tool)</span><span class="text-zinc-500">17:45</span></div>
+                  <div class="flex justify-between text-blood"><span>04. UCØRE - Steel Piston 909</span><span class="text-zinc-500">26:12</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SESIÓN 3: Rave Camp Underground Set -->
+          <article class="industrial-card rounded-2xl p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="relative w-20 h-20 shrink-0">
+                <div class="vinyl-disc w-full h-full rounded-full animate-spin-slow flex items-center justify-center border border-white/15" style="animation-duration: 10s;">
+                  <div class="w-6 h-6 rounded-full bg-obsidian border border-blood flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                  </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-blood text-white font-mono text-[9px] font-bold shadow">
+                  182 BPM
+                </span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 font-mono text-[10px] text-zinc-400">
+                  <span class="text-blood font-bold">2025</span>
+                  <span>•</span>
+                  <span>75:00 MIN</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-white truncate mt-0.5">
+                  Rave Camp Underground Set
+                </h3>
+                <p class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">
+                  LIVE RECORDING // RAW HARDCORE
+                </p>
+
+                <div class="flex items-center gap-2 mt-2.5">
+                  <a
+                    href="https://b2b.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-obsidian font-display text-[10px] font-extrabold uppercase tracking-wider hover:bg-blood hover:text-white transition-colors"
+                  >
+                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                    ESCUCHAR
+                  </a>
+                  <button
+                    type="button"
+                    onclick="toggleTracklist('tl-3', this)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300 font-mono text-[10px] hover:border-white/30 transition-colors"
+                  >
+                    <span>TRACKLIST</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 transition-transform duration-300"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tl-3" class="accordion-content">
+              <div class="accordion-inner">
+                <div class="mt-3.5 pt-3 border-t border-white/10 font-mono text-[10px] text-zinc-400 space-y-1.5">
+                  <div class="text-zinc-300 font-bold mb-1">SELECCIÓN DESTACADA:</div>
+                  <div class="flex justify-between"><span>01. Neophyte - Braincracking (Live Cut)</span><span class="text-zinc-500">00:00</span></div>
+                  <div class="flex justify-between"><span>02. Angerfist - Raise Your Fist</span><span class="text-zinc-500">11:30</span></div>
+                  <div class="flex justify-between"><span>03. Tha Playah - Walking The Line</span><span class="text-zinc-500">24:05</span></div>
+                  <div class="flex justify-between text-blood"><span>04. UCØRE - Closing Destruction</span><span class="text-zinc-500">49:00</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 4: GALERÍA VISUAL CON FILTROS Y LIGHTBOX
+      ====================================================================== -->
+      <section id="sec-galeria" class="px-4 py-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase flex items-center gap-2">
+            <span class="w-1.5 h-3.5 bg-blood inline-block"></span>
+            ARCHIVO VISUAL
+          </h2>
+          <span class="font-mono text-[10px] text-zinc-500">TAP TO EXPAND</span>
+        </div>
+
+        <!-- Pestañas de Filtro -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+          <button type="button" data-filter="all" class="gallery-filter-btn active px-3 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider bg-blood text-white border border-blood transition-all shrink-0">
+            Todo
+          </button>
+          <button type="button" data-filter="cabina" class="gallery-filter-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition-all shrink-0">
+            Cabina &amp; Sets
+          </button>
+          <button type="button" data-filter="rave" class="gallery-filter-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition-all shrink-0">
+            Rave Camp
+          </button>
+          <button type="button" data-filter="cover" class="gallery-filter-btn px-3 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider bg-white/5 text-zinc-400 border border-white/10 hover:text-white transition-all shrink-0">
+            Cover Art
+          </button>
+        </div>
+
+        <!-- Cuadrícula Responsive de Fotos
+             NOTA PARA GITHUB PAGES: Reemplaza las URLs de Unsplash por tus archivos locales
+             como './assets/foto1.jpg', './assets/foto2.jpg', etc. -->
+        <div id="gallery-grid" class="grid grid-cols-2 gap-2.5">
+          <!-- FOTO 1 -->
+          <div
+            class="gallery-item industrial-card rounded-xl overflow-hidden aspect-square relative group cursor-pointer"
+            data-category="cabina"
+            data-title="BOOTH PRESSURE // CDJ-3000"
+            data-meta="MADRID SUR • 170 BPM • ISO 3200"
+            data-desc="Control total en cabina durante sesión nocturna de Millennium Hardcore y transiciones rápidas con curva lineal."
+          >
+            <img
+              src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=600&q=80"
+              alt="Cabina DJ mezclando"
+              class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              onerror="applySvgFallback(this, 'BOOTH_01')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+              <span class="font-mono text-[9px] text-blood font-bold">CABINA &amp; SETS</span>
+              <span class="font-display text-[11px] font-bold text-white leading-tight">BOOTH PRESSURE</span>
+            </div>
+          </div>
+
+          <!-- FOTO 2 -->
+          <div
+            class="gallery-item industrial-card rounded-xl overflow-hidden aspect-square relative group cursor-pointer"
+            data-category="rave"
+            data-title="RAVE CAMP WAREHOUSE"
+            data-meta="UNDERGROUND LOCATION • 04:30 AM"
+            data-desc="Sistema de sonido wall-of-sound, humo denso y luces estroboscópicas rojas en plena madrugada."
+          >
+            <img
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+              alt="Rave Camp luces rojas"
+              class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              onerror="applySvgFallback(this, 'RAVE_02')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+              <span class="font-mono text-[9px] text-blood font-bold">RAVE CAMP</span>
+              <span class="font-display text-[11px] font-bold text-white leading-tight">WAREHOUSE 04:30</span>
+            </div>
+          </div>
+
+          <!-- FOTO 3 -->
+          <div
+            class="gallery-item industrial-card rounded-xl overflow-hidden aspect-square relative group cursor-pointer"
+            data-category="cover"
+            data-title="ONLY MILLENNIUM CHROME ART"
+            data-meta="3D CGI RENDER • Y2K ARCHIVE"
+            data-desc="Arte visual 3D inspirado en la estética industrial de finales de los 90 y principios de los 2000."
+          >
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
+              alt="Cover Art 3D Abstracto"
+              class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              onerror="applySvgFallback(this, 'CGI_03')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+              <span class="font-mono text-[9px] text-blood font-bold">COVER ART</span>
+              <span class="font-display text-[11px] font-bold text-white leading-tight">CHROME CGI VOL. IV</span>
+            </div>
+          </div>
+
+          <!-- FOTO 4 -->
+          <div
+            class="gallery-item industrial-card rounded-xl overflow-hidden aspect-square relative group cursor-pointer"
+            data-category="cabina"
+            data-title="SCHRANZ ANALOG CUTS"
+            data-meta="B2B.STUDIO SESSION • 158 BPM"
+            data-desc="Grabación en directo enfocada en percusiones metálicas, loops hipnóticos y bombos distorsionados."
+          >
+            <img
+              src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=600&q=80"
+              alt="Mezclador DJ Industrial"
+              class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              onerror="applySvgFallback(this, 'MIXER_04')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+              <span class="font-mono text-[9px] text-blood font-bold">CABINA &amp; SETS</span>
+              <span class="font-display text-[11px] font-bold text-white leading-tight">SCHRANZ CUTS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 5: FICHA TÉCNICA / DJ RIDER (ACORDEÓN DESPLEGABLE)
+      ====================================================================== -->
+      <section id="sec-rider" class="px-4 py-4">
+        <div class="industrial-card rounded-2xl border-white/15 overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleRider(this)"
+            class="w-full p-4 flex items-center justify-between text-left bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-blood">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="font-display text-xs font-bold tracking-[0.16em] text-white uppercase">
+                  FICHA TÉCNICA &amp; DJ RIDER
+                </h2>
+                <p class="font-mono text-[10px] text-zinc-400 mt-0.5">
+                  ESPECIFICACIONES PARA PROMOTORES
+                </p>
+              </div>
+            </div>
+            <i id="rider-chevron" data-lucide="chevron-down" class="w-5 h-5 text-zinc-400 transition-transform duration-300"></i>
+          </button>
+
+          <div id="rider-accordion" class="accordion-content">
+            <div class="accordion-inner">
+              <div class="p-4 pt-2 border-t border-white/10 space-y-3 font-mono text-xs">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="p-2.5 rounded-xl bg-black/50 border border-white/5">
+                    <span class="text-[9px] text-zinc-500 block">RANGO BPM</span>
+                    <span class="text-white font-bold">145 — 190 BPM</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-black/50 border border-white/5">
+                    <span class="text-[9px] text-zinc-500 block">CURVA DE FADER</span>
+                    <span class="text-blood font-bold">LINEAL / SHARP</span>
+                  </div>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-black/50 border border-white/5">
+                  <span class="text-[9px] text-zinc-500 block mb-1">GÉNEROS PRINCIPALES</span>
+                  <p class="text-zinc-200 text-[11px] leading-relaxed">
+                    Millennium Hardcore, Schranz, Early Hardcore, Industrial Techno, Hardgroove.
+                  </p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-black/50 border border-white/5">
+                  <span class="text-[9px] text-zinc-500 block mb-1">SETUP PREFERIDO EN CABINA</span>
+                  <ul class="text-zinc-300 text-[11px] space-y-1 list-disc list-inside">
+                    <li>2x / 3x Pioneer CDJ-3000 o CDJ-2000NXS2 (Link activo)</li>
+                    <li>1x Pioneer DJM-900NXS2 / DJM-A9 / Xone:96</li>
+                    <li>Monitorización de cabina dedicada con control propio</li>
+                  </ul>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between text-[10px] text-zinc-400">
+                  <span>BASE: MADRID SUR (ES)</span>
+                  <span class="text-zinc-200">DISPONIBILIDAD NACIONAL / EU</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Minimalista -->
+        <footer class="mt-6 mb-2 text-center font-mono text-[10px] text-zinc-500 space-y-1">
+          <p class="text-zinc-400 tracking-widest">UCØRE // AKA LUISHOLD © 2026</p>
+          <p>UNDERGROUND ELECTRONIC MUSIC ARCHIVE • MADRID SUR</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         BARRA DE NAVEGACIÓN INFERIOR FIJA TIPO APP MÓVIL (DOCK)
+    ====================================================================== -->
+    <nav aria-label="Navegación principal" class="sticky bottom-0 z-30 px-3 pb-3 pt-2 bg-gradient-to-t from-obsidian via-obsidian/95 to-transparent">
+      <div class="bg-surface/90 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.9)] grid grid-cols-4 gap-1">
+        <button type="button" data-target="sec-inicio" class="dock-btn active flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-blood/15 text-blood border border-blood/30 transition-all">
+          <i data-lucide="radio-tower" class="w-4 h-4 mb-0.5"></i>
+          <span class="font-mono text-[9px] font-bold tracking-wider uppercase">Inicio</span>
+        </button>
+
+        <button type="button" data-target="sec-sesiones" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-zinc-400 hover:text-white border border-transparent transition-all">
+          <i data-lucide="disc" class="w-4 h-4 mb-0.5"></i>
+          <span class="font-mono text-[9px] font-bold tracking-wider uppercase">Sesiones</span>
+        </button>
+
+        <button type="button" data-target="sec-galeria" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-zinc-400 hover:text-white border border-transparent transition-all">
+          <i data-lucide="aperture" class="w-4 h-4 mb-0.5"></i>
+          <span class="font-mono text-[9px] font-bold tracking-wider uppercase">Galería</span>
+        </button>
+
+        <button type="button" data-target="sec-rider" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-zinc-400 hover:text-white border border-transparent transition-all">
+          <i data-lucide="terminal" class="w-4 h-4 mb-0.5"></i>
+          <span class="font-mono text-[9px] font-bold tracking-wider uppercase">Links &amp; Info</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         VISOR LIGHTBOX A PANTALLA COMPLETA (DENTRO DE LA VISTA MÓVIL)
+    ====================================================================== -->
+    <div id="lightbox-modal" class="hidden fixed sm:absolute inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 transition-opacity">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span id="lb-meta" class="font-mono text-[10px] text-blood font-bold block">METADATA</span>
+          <h3 id="lb-title" class="font-display text-sm font-bold text-white uppercase">TITULO</h3>
+        </div>
+        <button id="lb-close" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-blood text-white flex items-center justify-center transition-colors" aria-label="Cerrar visor">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="my-auto py-4 flex items-center justify-center">
+        <img id="lb-img" src="" alt="Vista ampliada" class="max-h-[55vh] w-auto rounded-2xl border border-white/15 shadow-[0_0_40px_rgba(255,30,56,0.2)] object-contain" />
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-surface border border-white/10">
+        <p id="lb-desc" class="text-xs text-zinc-300 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         NOTIFICACIÓN TOAST FLOTANTE (COPIA DE EMAIL / ACCIONES)
+    ====================================================================== -->
+    <div id="toast-notification" class="pointer-events-none opacity-0 translate-y-3 fixed sm:absolute bottom-24 left-4 right-4 z-50 transition-all duration-300">
+      <div class="bg-zinc-950/95 border border-blood/60 text-white px-4 py-3 rounded-2xl shadow-[0_10px_30px_rgba(255,30,56,0.3)] flex items-center gap-3 backdrop-blur-md">
+        <div class="w-7 h-7 rounded-lg bg-blood/20 text-blood flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </div>
+        <div class="text-xs">
+          <div class="font-display font-bold uppercase tracking-wider text-white">COPIADO AL PORTAPAPELES</div>
+          <div id="toast-message" class="font-mono text-[10px] text-zinc-300 mt-0.5">booking@ucore-underground.com</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       SCRIPTS INTERACTIVOS: ICONOS, RELOJ, CANVAS 3D, WEB AUDIO SYNTH, UI
+  ========================================================================== -->
+  <script>
+    // 1. Inicializar Iconos Lucide
+    lucide.createIcons();
+
+    // 2. Reloj en tiempo real en la barra superior
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) clockEl.textContent = `${hrs}:${mins}:${secs}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 3. Efecto de Brillo Magnético al tacto / cursor en tarjetas
+    document.querySelectorAll('.industrial-card').forEach(card => {
+      const updateGlow = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      };
+
+      card.addEventListener('mousemove', e => updateGlow(e.clientX, e.clientY));
+      card.addEventListener('touchmove', e => {
+        if (e.touches && e.touches[0]) {
+          updateGlow(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+    });
+
+    // 4. Sintetizador Nativo Web Audio API: Kick Industrial / Hardcore a 165 BPM
+    let audioCtx = null;
+    let isPlayingKick = false;
+    let kickInterval = null;
+    let beatPulse = 0;
+
+    const audioBtn = document.getElementById('audio-test-btn');
+    const audioBtnText = document.getElementById('audio-btn-text');
+    const audioBtnIcon = document.getElementById('audio-btn-icon');
+    const audioStatusLabel = document.getElementById('audio-status-label');
+    const eqBars = document.querySelectorAll('.eq-bar');
+    const avatarGlow = document.getElementById('avatar-glow');
+
+    // Curva de distorsión saturada para lograr un bombo estilo Millennium / Schranz
+    function makeDistortionCurve(amount) {
+      const samples = 44100;
+      const curve = new Float32Array(samples);
+      const deg = Math.PI / 180;
+      for (let i = 0; i < samples; ++i) {
+        const x = (i * 2) / samples - 1;
+        curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function triggerIndustrialKick() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      // Oscilador principal de sub-grave y punch
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const shaper = audioCtx.createWaveShaper();
+
+      shaper.curve = makeDistortionCurve(140);
+      shaper.oversample = '4x';
+
+      osc.type = 'sine';
+      // Envolvente de pitch agresiva (165Hz -> 42Hz)
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+
+      // Envolvente de volumen con cola industrial
+      gain.gain.setValueAtTime(0.85, now);
+      gain.gain.exponentialRampToValueAtTime(0.45, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+      osc.connect(shaper);
+      shaper.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.33);
+
+      // Pulso visual sincronizado con cada golpe
+      beatPulse = 1.0;
+      if (avatarGlow) {
+        avatarGlow.style.transform = 'scale(1.18)';
+        setTimeout(() => {
+          if (avatarGlow) avatarGlow.style.transform = 'scale(1)';
+        }, 110);
+      }
+    }
+
+    function toggleAudioSystem() {
+      if (!isPlayingKick) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          isPlayingKick = true;
+          const bpm = 165;
+          const intervalMs = (60 / bpm) * 1000; // ~363.6 ms por beat
+
+          triggerIndustrialKick();
+          kickInterval = setInterval(triggerIndustrialKick, intervalMs);
+
+          // Actualizar UI
+          audioBtnText.textContent = 'DETENER AUDIO (165 BPM)';
+          audioBtn.classList.add('ring-2', 'ring-white/60');
+          audioStatusLabel.textContent = 'ENGINE: ACTIVE // 165 BPM KICK LOOP';
+          audioStatusLabel.classList.add('text-blood');
+          eqBars.forEach(bar => bar.classList.add('eq-bar-active'));
+        } catch (err) {
+          showToast('No se pudo iniciar el sintetizador de audio');
+        }
+      } else {
+        isPlayingKick = false;
+        clearInterval(kickInterval);
+        kickInterval = null;
+
+        audioBtnText.textContent = 'TEST AUDIO SYSTEM (165 BPM)';
+        audioBtn.classList.remove('ring-2', 'ring-white/60');
+        audioStatusLabel.textContent = 'ENGINE: STANDBY // WEB AUDIO SYNTH';
+        audioStatusLabel.classList.remove('text-blood');
+        eqBars.forEach(bar => bar.classList.remove('eq-bar-active'));
+      }
+    }
+
+    audioBtn.addEventListener('click', toggleAudioSystem);
+
+    // 5. Navegación Dock Inferior con Scroll Suave e Indicador Activo
+    const scrollContainer = document.getElementById('scroll-container');
+    const dockButtons = document.querySelectorAll('.dock-btn');
+    const sections = ['sec-inicio', 'sec-sesiones', 'sec-galeria', 'sec-rider'];
+
+    function setActiveDock(targetId) {
+      dockButtons.forEach(btn => {
+        const isMatch = btn.dataset.target === targetId;
+        if (isMatch) {
+          btn.classList.add('active', 'bg-blood/15', 'text-blood', 'border-blood/30');
+          btn.classList.remove('text-zinc-400', 'border-transparent');
+        } else {
+          btn.classList.remove('active', 'bg-blood/15', 'text-blood', 'border-blood/30');
+          btn.classList.add('text-zinc-400', 'border-transparent');
+        }
+      });
+    }
+
+    dockButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl && scrollContainer) {
+          setActiveDock(targetId);
+          const topPos = targetEl.offsetTop - 48;
+          scrollContainer.scrollTo({ top: topPos, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Detectar sección visible al hacer scroll
+    scrollContainer.addEventListener('scroll', () => {
+      const scrollPos = scrollContainer.scrollTop + 140;
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      });
+      setActiveDock(current);
+    }, { passive: true });
+
+    // 6. Desplegables de Tracklist y Ficha Técnica (DJ Rider)
+    window.toggleTracklist = function(id, btnEl) {
+      const content = document.getElementById(id);
+      const icon = btnEl.querySelector('svg');
+      if (!content) return;
+      const isOpen = content.classList.toggle('open');
+      if (icon) {
+        icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    };
+
+    window.toggleRider = function(btnEl) {
+      const content = document.getElementById('rider-accordion');
+      const chevron = document.getElementById('rider-chevron');
+      if (!content) return;
+      const isOpen = content.classList.toggle('open');
+      if (chevron) {
+        chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    };
+
+    // 7. Copiar Email de Booking al Portapapeles con Toast Flotante
+    const copyBtn = document.getElementById('copy-booking-btn');
+    const toastEl = document.getElementById('toast-notification');
+    const toastMsg = document.getElementById('toast-message');
+    let toastTimeout = null;
+
+    function showToast(message) {
+      if (!toastEl) return;
+      toastMsg.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-3');
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.dataset.email || 'booking@ucore-underground.com';
+      // Método compatible con iframes y móviles
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${email} listo para pegar`);
+      } catch (err) {
+        showToast(email);
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 8. Galería: Filtros por Categoría + Lightbox + Fallback SVG
+    window.applySvgFallback = function(imgEl, label) {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#09090e"/><path d="M0 150 H300 M150 0 V300" stroke="#ff1e38" stroke-opacity="0.25" stroke-width="1"/><rect x="30" y="30" width="240" height="240" fill="none" stroke="#3f3f46" stroke-dasharray="6 4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-weight="bold" font-size="18">${label}</text></svg>`;
+      imgEl.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    };
+
+    const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-blood', 'text-white', 'border-blood');
+          b.classList.add('bg-white/5', 'text-zinc-400', 'border-white/10');
+        });
+        btn.classList.add('active', 'bg-blood', 'text-white', 'border-blood');
+        btn.classList.remove('bg-white/5', 'text-zinc-400', 'border-white/10');
+
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Modal
+    const lightbox = document.getElementById('lightbox-modal');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbMeta = document.getElementById('lb-meta');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbClose = document.getElementById('lb-close');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.src;
+        lbTitle.textContent = item.dataset.title || '';
+        lbMeta.textContent = item.dataset.meta || '';
+        lbDesc.textContent = item.dataset.desc || '';
+        lightbox.classList.remove('hidden');
+      });
+    });
+
+    lbClose.addEventListener('click', () => lightbox.classList.add('hidden'));
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.add('hidden');
+    });
+
+    // 9. HTML5 Canvas Interactivo: Rejilla Wireframe 3D Retro-Industrial + Partículas Reactivas
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const shell = document.getElementById('mobile-shell');
+
+    let width = 0;
+    let height = 0;
+    let gridOffset = 0;
+    const particles = [];
+
+    function resizeCanvas() {
+      if (!shell || !canvas) return;
+      width = canvas.width = shell.clientWidth;
+      height = canvas.height = shell.clientHeight;
+    }
+
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * 440,
+        y: Math.random() * 880,
+        size: Math.random() * 1.8 + 0.5,
+        speedY: -(Math.random() * 0.45 + 0.15),
+        alpha: Math.random() * 0.5 + 0.15
+      });
+    }
+
+    function renderCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Decaimiento suave del pulso del kick
+      beatPulse *= 0.9;
+
+      // Horizonte y rejilla en perspectiva 3D retro-industrial en la zona inferior
+      const horizonY = height * 0.62;
+      const bottomY = height;
+      const centerX = width * 0.5;
+
+      ctx.save();
+      const pulseAlpha = 0.14 + beatPulse * 0.24;
+      ctx.strokeStyle = `rgba(255, 30, 56, ${pulseAlpha})`;
+      ctx.lineWidth = 1;
+
+      // Líneas verticales fugadas hacia el horizonte
+      const numVLines = 12;
+      for (let i = -numVLines; i <= numVLines; i++) {
+        const topX = centerX + i * 18;
+        const botX = centerX + i * 75;
+        ctx.beginPath();
+        ctx.moveTo(topX, horizonY);
+        ctx.lineTo(botX, bottomY);
+        ctx.stroke();
+      }
+
+      // Líneas horizontales en movimiento continuo
+      gridOffset = (gridOffset + 0.65 + beatPulse * 2.5) % 32;
+      for (let y = 0; y < bottomY - horizonY; y += 32) {
+        const progress = (y + gridOffset) / (bottomY - horizonY);
+        const easedY = horizonY + Math.pow(progress, 1.55) * (bottomY - horizonY);
+        ctx.beginPath();
+        ctx.moveTo(0, easedY);
+        ctx.lineTo(width, easedY);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Partículas flotantes metálicas y rojas
+      particles.forEach(p => {
+        p.y += p.speedY - beatPulse * 1.2;
+        if (p.y < 0) {
+          p.y = height;
+          p.x = Math.random() * width;
+        }
+        ctx.fillStyle = p.size > 1.4
+          ? `rgba(255, 30, 56, ${p.alpha + beatPulse * 0.3})`
+          : `rgba(212, 212, 216, ${p.alpha})`;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+
+      requestAnimationFrame(renderCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      renderCanvas();
+    });
+    resizeCanvas();
+  </script>
+</body>
+</html>
